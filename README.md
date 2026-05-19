@@ -1,50 +1,81 @@
-# Welcome to your Expo app 👋
+# Weather App 🌤️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A beautiful, modern, and premium Weather mobile application built using React Native and Expo. It provides a real-time weather forecasting experience with smooth animations, search capability, and offline persistence.
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 Features
 
-   ```bash
-   npm install
-   ```
+- **Dynamic Weather Search**: Look up current weather and forecasts for any city worldwide with typing debounce support for smooth performance.
+- **7-Day Detailed Forecast**: View weekly weather projections including temperature, wind speed, relative humidity, and sunrise times.
+- **Persistent Location**: Automatically remembers your last searched city using React Native AsyncStorage, reloading it instantly when the app is restarted.
+- **Premium Dark-Mode UI**: Features premium glassmorphism layouts, clean modern typography, custom weather-specific icons, and a custom-designed app icon.
+- **Offline & Loading States**: Integrated user experience feedbacks with active loading indicators during background API requests.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Technology Stack
 
-In the output, you'll find options to open the app in a
+- **Framework**: [Expo SDK 54](https://expo.dev/) (React Native)
+- **Language**: TypeScript
+- **Styling**: NativeWind (Tailwind CSS v4 compatibility)
+- **Icons**: Lucide React Native & Custom Assets
+- **State & Utilities**: Lodash (Debouncing API searches)
+- **Storage**: `@react-native-async-storage/async-storage` for local persistence
+- **Bundler & Router**: Expo Router (File-based navigation)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## ⚠️ Important API Trial Notice
 
-## Get a fresh project
+> [!WARNING]
+> This application communicates with a third-party weather data provider (**WeatherAPI**). 
+> The integrated API key is a **7-day free trial key**. 
+> 
+> **After the 7-day trial period expires:**
+> - Real-time weather data and forecast queries will stop loading.
+> - To restore real-time weather updates, you will need to register for a free account at [WeatherAPI.com](https://www.weatherapi.com/), generate a new API key, and replace the key in your code:
+>   
+>   `constants/index.tsx`:
+>   ```typescript
+>   export const apiKey = 'YOUR_NEW_API_KEY_HERE';
+>   ```
 
-When you're ready, run:
+---
 
+## 📦 Getting Started
+
+### 1. Prerequisites
+Ensure you have Node.js installed on your computer.
+
+### 2. Install Dependencies
+Clone the project and install the packages using npm:
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 3. Run Locally
+Start the local development server:
+```bash
+npx expo start --clear
+```
+- Open the **Expo Go** app on your physical iOS/Android device and scan the terminal's QR code.
+- Alternatively, press `a` to run on an Android emulator or `i` to run on an iOS simulator.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📱 Building the Standalone `.apk` (EAS Build)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+To build the installable package for Android to share with your friends, follow these steps:
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. **Log in to EAS** (Create a free account at [expo.dev](https://expo.dev) if you don't have one):
+   ```bash
+   npx -y eas-cli login
+   ```
+2. **Start the Build**:
+   ```bash
+   npx -y eas-cli build --platform android --profile preview --non-interactive
+   ```
+3. **Download and Share**:
+   - Wait for the build compilation to complete (5–10 minutes).
+   - Download the final `.apk` file from the provided Expo Build URL and share it directly with your friends as a document (via WhatsApp, Telegram, etc.).
